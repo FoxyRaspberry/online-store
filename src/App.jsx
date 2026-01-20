@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react'
 import { Provider, useSelector, useDispatch } from 'react-redux'
 import { store, setProducts, setUser, setLoading } from './store/store'
+import Header from './header-component/header-component'
 
 import './App.css'
 
-function App() {
+export default function App() {
   return (
     <Provider store={store}>
       <div className="app">
@@ -217,33 +218,3 @@ function Cart() {
     </div>
   )
 }
-
-function Header() {
-  const dispatch = useDispatch()
-  const user = useSelector((state) => state.app.user)
-  
-  useEffect(() => {
-    setTimeout(() => {
-      dispatch(setUser({ 
-        id: 1, 
-        name: 'Иван Иванов', 
-        email: 'ivan@example.com' 
-      }))
-    }, 500)
-  }, [dispatch])
-
-  return (
-    <header className="header">
-      <h1>🛒 Интернет-магазин</h1>
-      <div className="user-info">
-        {user ? (
-          <span>Привет, {user.name}!</span>
-        ) : (
-          <span>Загрузка...</span>
-        )}
-      </div>
-    </header>
-  )
-}
-
-export default App
