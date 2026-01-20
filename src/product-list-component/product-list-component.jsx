@@ -1,21 +1,21 @@
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { setLoading, setProducts } from '../store/store';
-
+import ProductListItem from './product-list-item-component/product-list-item-component';
 
 export default function ProductList() {
-  const dispatch = useDispatch()
-  const products = useSelector((state) => state.app.products)
-  const loading = useSelector((state) => state.app.loading)
-  
-  const [searchTerm, setSearchTerm] = useState('')
-  const [selectedCategory, setSelectedCategory] = useState('all')
-  const [sortBy, setSortBy] = useState('name')
-  const [showFilters, setShowFilters] = useState(false)
+  const dispatch = useDispatch();
+  const products = useSelector((state) => state.app.products);
+  const loading = useSelector((state) => state.app.loading);
+
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [sortBy, setSortBy] = useState('name');
+  const [showFilters, setShowFilters] = useState(false);
 
   useEffect(() => {
-    dispatch(setLoading(true))
-    
+    dispatch(setLoading(true));
+
     setTimeout(() => {
       const mockProducts = [
         { id: 1, name: 'iPhone 14', price: 799, category: 'phones', image: 'https://via.placeholder.com/200', description: 'Новейший iPhone' },
@@ -24,36 +24,36 @@ export default function ProductList() {
         { id: 4, name: 'Dell XPS 13', price: 1299, category: 'laptops', image: 'https://via.placeholder.com/200', description: 'Премиум ноутбук Dell' },
         { id: 5, name: 'iPad Air', price: 599, category: 'tablets', image: 'https://via.placeholder.com/200', description: 'Планшет Apple' },
         { id: 6, name: 'Samsung Galaxy Tab', price: 399, category: 'tablets', image: 'https://via.placeholder.com/200', description: 'Планшет Samsung' }
-      ]
-      dispatch(setProducts(mockProducts))
-      dispatch(setLoading(false))
-    }, 1000)
-  }, [dispatch])
+      ];
+      dispatch(setProducts(mockProducts));
+      dispatch(setLoading(false));
+    }, 1000);
+  }, [dispatch]);
 
   const filteredProducts = products.filter(product => {
-    const matchesSearch = product.name.toLowerCase().includes(searchTerm.toLowerCase())
-    const matchesCategory = selectedCategory === 'all' || product.category === selectedCategory
-    return matchesSearch && matchesCategory
+    const matchesSearch = product.name.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesCategory = selectedCategory === 'all' || product.category === selectedCategory;
+    return matchesSearch && matchesCategory;
   }).sort((a, b) => {
-    if (sortBy === 'name') return a.name.localeCompare(b.name)
-    if (sortBy === 'price') return a.price - b.price
-    return 0
-  })
+    if (sortBy === 'name') return a.name.localeCompare(b.name);
+    if (sortBy === 'price') return a.price - b.price;
+    return 0;
+  });
 
   const handleSearchChange = (e) => {
-    setSearchTerm(e.target.value)
-  }
+    setSearchTerm(e.target.value);
+  };
 
   const handleCategoryChange = (e) => {
-    setSelectedCategory(e.target.value)
-  }
+    setSelectedCategory(e.target.value);
+  };
 
   const handleSortChange = (e) => {
-    setSortBy(e.target.value)
-  }
+    setSortBy(e.target.value);
+  };
 
   if (loading) {
-    return <div className="loading">Загрузка товаров...</div>
+    return <div className="loading">Загрузка товаров...</div>;
   }
 
   return (
@@ -67,7 +67,7 @@ export default function ProductList() {
             onChange={handleSearchChange}
           />
         </div>
-        
+
         <div className="filter-controls">
           <select value={selectedCategory} onChange={handleCategoryChange}>
             <option value="all">Все категории</option>
@@ -75,12 +75,12 @@ export default function ProductList() {
             <option value="laptops">Ноутбуки</option>
             <option value="tablets">Планшеты</option>
           </select>
-          
+
           <select value={sortBy} onChange={handleSortChange}>
             <option value="name">По названию</option>
             <option value="price">По цене</option>
           </select>
-          
+
           <button onClick={() => setShowFilters(!showFilters)}>
             {showFilters ? 'Скрыть фильтры' : 'Показать фильтры'}
           </button>
@@ -89,22 +89,20 @@ export default function ProductList() {
 
       <div className="products">
         {filteredProducts.map(product => (
-          <div key={product.id} className="product-card">
-            <img src={product.image} alt={product.name} />
-            <h3>{product.name}</h3>
-            <p>{product.description}</p>
-            <div className="price">${product.price}</div>
-            <button 
-              onClick={() => {
-                const action = { type: 'app/addToCart', payload: product }
-                dispatch(action)
+          <div key={product.id}>
+            <ProductListItem
+              image={product.image}
+              name={product.name}
+              description={product.description}
+              price={product.price}
+              onButtonClick={() => {
+                const action = { type: 'app/addToCart', payload: product };
+                dispatch(action);
               }}
-            >
-              Добавить в корзину
-            </button>
+            />
           </div>
         ))}
       </div>
     </div>
-  )
+  );
 }
