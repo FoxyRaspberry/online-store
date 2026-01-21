@@ -1,40 +1,42 @@
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import CartItem from './cart-item-component/cart-item-component';
+
 
 export default function Cart() {
-  const dispatch = useDispatch()
-  const cart = useSelector((state) => state.app.cart)
-  const cartCount = useSelector((state) => state.app.cartCount)
-  const totalPrice = useSelector((state) => state.app.totalPrice)
-  
-  const [isOpen, setIsOpen] = useState(false)
-  const [showCheckout, setShowCheckout] = useState(false)
+  const dispatch = useDispatch();
+  const cart = useSelector((state) => state.app.cart);
+  const cartCount = useSelector((state) => state.app.cartCount);
+  const totalPrice = useSelector((state) => state.app.totalPrice);
+
+  const [isOpen, setIsOpen] = useState(false);
+  const [showCheckout, setShowCheckout] = useState(false);
 
   const handleRemoveItem = (id) => {
-    dispatch({ type: 'app/removeFromCart', payload: id })
-  }
+    dispatch({ type: 'app/removeFromCart', payload: id });
+  };
 
   const handleUpdateQuantity = (id, quantity) => {
     if (quantity <= 0) {
-      handleRemoveItem(id)
-      return
+      handleRemoveItem(id);
+      return;
     }
-    dispatch({ type: 'app/updateQuantity', payload: { id, quantity } })
-  }
+    dispatch({ type: 'app/updateQuantity', payload: { id, quantity } });
+  };
 
   const handleCheckout = () => {
-    setShowCheckout(true)
+    setShowCheckout(true);
     setTimeout(() => {
-      alert('Заказ оформлен!')
-      dispatch({ type: 'app/clearCart' })
-      setShowCheckout(false)
-      setIsOpen(false)
-    }, 1000)
-  }
+      alert('Заказ оформлен!');
+      dispatch({ type: 'app/clearCart' });
+      setShowCheckout(false);
+      setIsOpen(false);
+    }, 1000);
+  };
 
   return (
     <div className="cart">
-      <button 
+      <button
         className="cart-toggle"
         onClick={() => setIsOpen(!isOpen)}
       >
@@ -53,27 +55,16 @@ export default function Cart() {
               <p>Корзина пуста</p>
             ) : (
               cart.map(item => (
-                <div key={item.id} className="cart-item">
-                  <img src={item.image} alt={item.name} />
-                  <div className="item-details">
-                    <h4>{item.name}</h4>
-                    <p>${item.price}</p>
-                    <div className="quantity-controls">
-                      <button onClick={() => handleUpdateQuantity(item.id, item.quantity - 1)}>
-                        -
-                      </button>
-                      <span>{item.quantity}</span>
-                      <button onClick={() => handleUpdateQuantity(item.id, item.quantity + 1)}>
-                        +
-                      </button>
-                    </div>
-                  </div>
-                  <button 
-                    className="remove-btn"
-                    onClick={() => handleRemoveItem(item.id)}
-                  >
-                    Удалить
-                  </button>
+                <div key={item.id}>
+                  <CartItem
+                    image={item.image}
+                    name={item.name}
+                    price={item.price}
+                    onIncreaseButtonClick={() => handleUpdateQuantity(item.id, item.quantity - 1)}
+                    onDecreaseButtonClick={() => handleUpdateQuantity(item.id, item.quantity + 1)}
+                    quantity={item.quantity}
+                    onRemoveItemButtonClick={() => handleRemoveItem(item.id)}
+                  />
                 </div>
               ))
             )}
@@ -81,7 +72,7 @@ export default function Cart() {
 
           <div className="cart-footer">
             <div className="total">Итого: ${totalPrice}</div>
-            <button 
+            <button
               className="checkout-btn"
               onClick={handleCheckout}
               disabled={cart.length === 0 || showCheckout}
@@ -92,5 +83,5 @@ export default function Cart() {
         </div>
       )}
     </div>
-  )
+  );
 }
