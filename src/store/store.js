@@ -8,7 +8,6 @@ const initialState = {
   error: null,
   cartCount: 0,
   totalPrice: 0,
-  cartItemsCount: 0,
 }
 
 const appSlice = createSlice({
@@ -31,7 +30,6 @@ const appSlice = createSlice({
       }
       
       state.cartCount = state.cart.reduce((total, item) => total + item.quantity, 0)
-      state.cartItemsCount = state.cart.length
       state.totalPrice = calculateTotalCost(state.cart);
     },
     
@@ -39,7 +37,6 @@ const appSlice = createSlice({
       state.cart = state.cart.filter(item => item.id !== action.payload)
       
       state.cartCount = state.cart.reduce((total, item) => total + item.quantity, 0)
-      state.cartItemsCount = state.cart.length
       state.totalPrice = calculateTotalCost(state.cart);
     },
     
@@ -52,7 +49,6 @@ const appSlice = createSlice({
       }
       
       state.cartCount = state.cart.reduce((total, item) => total + item.quantity, 0)
-      state.cartItemsCount = state.cart.length
       state.totalPrice = calculateTotalCost(state.cart);
     },
     
@@ -71,7 +67,6 @@ const appSlice = createSlice({
     clearCart: (state) => {
       state.cart = []
       state.cartCount = 0
-      state.cartItemsCount = 0
       state.totalPrice = 0
     }
   }
@@ -84,7 +79,6 @@ function calculateTotalCost(cart) {
 export const selectProducts = (state) => state.app.products
 export const selectCart = (state) => state.app.cart
 export const selectCartCount = (state) => state.app.cartCount
-export const selectCartItemsCount = (state) => state.app.cartItemsCount
 export const selectTotalPrice = (state) => state.app.totalPrice
 export const selectUser = (state) => state.app.user
 export const selectLoading = (state) => state.app.loading
@@ -106,4 +100,3 @@ export const store = configureStore({
     app: appSlice.reducer
   }
 })
-
