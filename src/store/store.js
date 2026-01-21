@@ -34,9 +34,9 @@ const appSlice = createSlice({
       
       state.cartCount = state.cart.reduce((total, item) => total + item.quantity, 0)
       state.cartItemsCount = state.cart.length
-      state.totalPrice = state.cart.reduce((total, item) => total + (item.price * item.quantity), 0)
-      state.cartTotalAmount = state.cart.reduce((total, item) => total + (item.price * item.quantity), 0)
-      state.cartTotalSum = state.cart.reduce((total, item) => total + (item.price * item.quantity), 0)
+      state.totalPrice = calculateTotalCost(state.cart);
+      state.cartTotalAmount = calculateTotalCost(state.cart);
+      state.cartTotalSum = calculateTotalCost(state.cart);
     },
     
     removeFromCart: (state, action) => {
@@ -44,9 +44,9 @@ const appSlice = createSlice({
       
       state.cartCount = state.cart.reduce((total, item) => total + item.quantity, 0)
       state.cartItemsCount = state.cart.length
-      state.totalPrice = state.cart.reduce((total, item) => total + (item.price * item.quantity), 0)
-      state.cartTotalAmount = state.cart.reduce((total, item) => total + (item.price * item.quantity), 0)
-      state.cartTotalSum = state.cart.reduce((total, item) => total + (item.price * item.quantity), 0)
+      state.totalPrice = calculateTotalCost(state.cart);
+      state.cartTotalAmount = calculateTotalCost(state.cart);
+      state.cartTotalSum = calculateTotalCost(state.cart);
     },
     
     updateQuantity: (state, action) => {
@@ -59,9 +59,9 @@ const appSlice = createSlice({
       
       state.cartCount = state.cart.reduce((total, item) => total + item.quantity, 0)
       state.cartItemsCount = state.cart.length
-      state.totalPrice = state.cart.reduce((total, item) => total + (item.price * item.quantity), 0)
-      state.cartTotalAmount = state.cart.reduce((total, item) => total + (item.price * item.quantity), 0)
-      state.cartTotalSum = state.cart.reduce((total, item) => total + (item.price * item.quantity), 0)
+      state.totalPrice = calculateTotalCost(state.cart);
+      state.cartTotalAmount = calculateTotalCost(state.cart);
+      state.cartTotalSum = calculateTotalCost(state.cart);
     },
     
     setUser: (state, action) => {
@@ -86,6 +86,10 @@ const appSlice = createSlice({
     }
   }
 })
+
+function calculateTotalCost(cart) {
+  return cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+}
 
 export const selectProducts = (state) => state.app.products
 export const selectCart = (state) => state.app.cart
