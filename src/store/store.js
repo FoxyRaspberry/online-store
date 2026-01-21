@@ -29,14 +29,14 @@ const appSlice = createSlice({
         state.cart = [...state.cart, cartProduct];
       }
       
-      state.cartCount = state.cart.reduce((total, item) => total + item.quantity, 0)
+      state.cartCount = calculateTotalCount(state.cart);
       state.totalPrice = calculateTotalCost(state.cart);
     },
     
     removeFromCart: (state, action) => {
       state.cart = state.cart.filter(item => item.id !== action.payload)
       
-      state.cartCount = state.cart.reduce((total, item) => total + item.quantity, 0)
+      state.cartCount = calculateTotalCount(state.cart);
       state.totalPrice = calculateTotalCost(state.cart);
     },
     
@@ -48,7 +48,7 @@ const appSlice = createSlice({
         item.quantity = quantity
       }
       
-      state.cartCount = state.cart.reduce((total, item) => total + item.quantity, 0)
+      state.cartCount = calculateTotalCount(state.cart);
       state.totalPrice = calculateTotalCost(state.cart);
     },
     
@@ -74,6 +74,10 @@ const appSlice = createSlice({
 
 function calculateTotalCost(cart) {
   return cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+}
+
+function calculateTotalCount(cart) {
+  return cart.reduce((total, item) => total + item.quantity, 0);
 }
 
 export const selectProducts = (state) => state.app.products
