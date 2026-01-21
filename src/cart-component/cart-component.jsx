@@ -1,0 +1,87 @@
+import { useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import CartItem from './cart-item-component/cart-item-component';
+
+
+export default function Cart() {
+  const dispatch = useDispatch();
+  const cart = useSelector((state) => state.app.cart);
+  const cartCount = useSelector((state) => state.app.cartCount);
+  const totalPrice = useSelector((state) => state.app.totalPrice);
+
+  const [isOpen, setIsOpen] = useState(false);
+  const [showCheckout, setShowCheckout] = useState(false);
+
+  const handleRemoveItem = (id) => {
+    dispatch({ type: 'app/removeFromCart', payload: id });
+  };
+
+  const handleUpdateQuantity = (id, quantity) => {
+    if (quantity <= 0) {
+      handleRemoveItem(id);
+      return;
+    }
+    dispatch({ type: 'app/updateQuantity', payload: { id, quantity } });
+  };
+
+  const handleCheckout = () => {
+    setShowCheckout(true);
+    setTimeout(() => {
+      alert('Заказ оформлен!');
+      dispatch({ type: 'app/clearCart' });
+      setShowCheckout(false);
+      setIsOpen(false);
+    }, 1000);
+  };
+
+  return (
+    <div className="cart">
+      <button
+        className="cart-toggle"
+        onClick={() => setIsOpen(!isOpen)}
+      >
+        Корзина ({cartCount})
+      </button>
+
+      {isOpen && (
+        <div className="cart-dropdown">
+          <div className="cart-header">
+            <h3>Корзина</h3>
+            <button onClick={() => setIsOpen(false)}>×</button>
+          </div>
+
+          <div className="cart-items">
+            {cart.length === 0 ? (
+              <p>Корзина пуста</p>
+            ) : (
+              cart.map(item => (
+                <div key={item.id}>
+                  <CartItem
+                    image={item.image}
+                    name={item.name}
+                    price={item.price}
+                    onIncreaseButtonClick={() => handleUpdateQuantity(item.id, item.quantity - 1)}
+                    onDecreaseButtonClick={() => handleUpdateQuantity(item.id, item.quantity + 1)}
+                    quantity={item.quantity}
+                    onRemoveItemButtonClick={() => handleRemoveItem(item.id)}
+                  />
+                </div>
+              ))
+            )}
+          </div>
+
+          <div className="cart-footer">
+            <div className="total">Итого: ${totalPrice}</div>
+            <button
+              className="checkout-btn"
+              onClick={handleCheckout}
+              disabled={cart.length === 0 || showCheckout}
+            >
+              {showCheckout ? 'Оформляем...' : 'Оформить заказ'}
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
