@@ -28,7 +28,8 @@ const appSlice = createSlice({
       if (existingItem) {
         existingItem.quantity += 1
       } else {
-        state.cart.push({ ...product, quantity: 1 })
+        const cartProduct = { ...product, quantity: 1 };
+        state.cart = [...state.cart, cartProduct];
       }
       
       state.cartCount = state.cart.reduce((total, item) => total + item.quantity, 0)
