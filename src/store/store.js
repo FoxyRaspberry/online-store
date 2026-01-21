@@ -9,8 +9,6 @@ const initialState = {
   cartCount: 0,
   totalPrice: 0,
   cartItemsCount: 0,
-  cartTotalAmount: 0,
-  cartTotalSum: 0
 }
 
 const appSlice = createSlice({
@@ -35,8 +33,6 @@ const appSlice = createSlice({
       state.cartCount = state.cart.reduce((total, item) => total + item.quantity, 0)
       state.cartItemsCount = state.cart.length
       state.totalPrice = calculateTotalCost(state.cart);
-      state.cartTotalAmount = calculateTotalCost(state.cart);
-      state.cartTotalSum = calculateTotalCost(state.cart);
     },
     
     removeFromCart: (state, action) => {
@@ -45,8 +41,6 @@ const appSlice = createSlice({
       state.cartCount = state.cart.reduce((total, item) => total + item.quantity, 0)
       state.cartItemsCount = state.cart.length
       state.totalPrice = calculateTotalCost(state.cart);
-      state.cartTotalAmount = calculateTotalCost(state.cart);
-      state.cartTotalSum = calculateTotalCost(state.cart);
     },
     
     updateQuantity: (state, action) => {
@@ -60,8 +54,6 @@ const appSlice = createSlice({
       state.cartCount = state.cart.reduce((total, item) => total + item.quantity, 0)
       state.cartItemsCount = state.cart.length
       state.totalPrice = calculateTotalCost(state.cart);
-      state.cartTotalAmount = calculateTotalCost(state.cart);
-      state.cartTotalSum = calculateTotalCost(state.cart);
     },
     
     setUser: (state, action) => {
@@ -81,8 +73,6 @@ const appSlice = createSlice({
       state.cartCount = 0
       state.cartItemsCount = 0
       state.totalPrice = 0
-      state.cartTotalAmount = 0
-      state.cartTotalSum = 0
     }
   }
 })
@@ -96,8 +86,6 @@ export const selectCart = (state) => state.app.cart
 export const selectCartCount = (state) => state.app.cartCount
 export const selectCartItemsCount = (state) => state.app.cartItemsCount
 export const selectTotalPrice = (state) => state.app.totalPrice
-export const selectCartTotalAmount = (state) => state.app.cartTotalAmount
-export const selectCartTotalSum = (state) => state.app.cartTotalSum
 export const selectUser = (state) => state.app.user
 export const selectLoading = (state) => state.app.loading
 export const selectError = (state) => state.app.error
